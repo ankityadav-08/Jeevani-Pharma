@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display font-semibold tracking-tight text-ink;
+  }
+  h1 { @apply text-4xl leading-[1.08] sm:text-5xl lg:text-[3.5rem]; }
+  h2 { @apply text-3xl leading-tight sm:text-4xl; }
+  h3 { @apply text-xl leading-snug; }
+  p { @apply leading-relaxed; }
+  ::selection { @apply bg-brand-200 text-brand-900; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-brand-500; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+}
+
+@layer components {
+  .field {
+    @apply w-full rounded-control border border-surface-line bg-white px-4 py-3 text-ink
+           placeholder:text-ink-faint focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200;
+  }
+  .field-label { @apply mb-1.5 block text-sm font-semibold text-ink; }
+  .field-error { @apply mt-1.5 text-sm text-alert-700; }
+  .badge { @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold; }
+}
